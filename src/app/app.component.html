@@ -1,0 +1,24 @@
+<div class="container">
+  <h2>Live Camera Capture</h2>
+
+  <!-- Live Camera -->
+  <video #video autoplay playsinline></video>
+  <br />
+  <button (click)="startCamera()">Start Camera</button>
+  <button (click)="capturePhoto()">📸 Capture</button>
+  <button (click)="openGallery()" [disabled]="images.length === 0">🖼 Open Gallery</button>
+
+  <!-- Hidden canvas -->
+  <canvas #canvas style="display:none;"></canvas>
+
+  <!-- Gallery Popup -->
+  <div class="modal" *ngIf="isGalleryOpen">
+    <div class="modal-content">
+      <span class="close" (click)="closeGallery()">&times;</span>
+      <h3>Your Captured Photos</h3>
+      <div class="images">
+        <img *ngFor="let img of images" [src]="img" />
+      </div>
+    </div>
+  </div>
+</div>
